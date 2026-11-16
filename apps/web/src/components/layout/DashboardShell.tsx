@@ -3,7 +3,7 @@
 import { ComingSoonProvider } from "@/components/common/Modal";
 import { DashboardHeader } from "@/components/layout/DashboardHeader";
 import { DashboardSidebar } from "@/components/layout/DashboardSidebar";
-import React, { useState } from "react";
+import React, { Suspense, useState } from "react";
 
 export interface DashboardShellProps {
   children: React.ReactNode;
@@ -16,10 +16,12 @@ export function DashboardShell({ children }: DashboardShellProps) {
     <ComingSoonProvider>
       <div className="flex h-screen gap-3 overflow-hidden bg-white">
         {/* Sidebar: Persistent on desktop, full-screen slide-over on mobile */}
-        <DashboardSidebar
-          mobileOpen={mobileOpen}
-          onCloseMobile={() => setMobileOpen(false)}
-        />
+        <Suspense fallback={null}>
+          <DashboardSidebar
+            mobileOpen={mobileOpen}
+            onCloseMobile={() => setMobileOpen(false)}
+          />
+        </Suspense>
 
         {/* Main Content Column */}
         <div className="flex min-w-0 flex-1 flex-col gap-3 overflow-hidden">

@@ -11,7 +11,7 @@
     "mobile:android": "npm run android --workspace @sion/mobile",
     "mobile:ios": "npm run ios --workspace @sion/mobile",
     "web": "npm run dev --workspace @sion/admin",
-    "dev": "concurrently -k -n mobile,web \"npm:mobile\" \"npm:web\"",
+    "dev": "node init && concurrently -k -n mobile,web \"npm:mobile\" \"npm:web\"",
     "lint": "npm run lint --workspace @sion/mobile && npm run lint --workspace @sion/admin",
     "typecheck": "npm run typecheck --workspace @sion/mobile && npm run typecheck --workspace @sion/admin"
   },

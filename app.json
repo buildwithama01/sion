@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "extra": {
+      "eas": {
+        "projectId": "ee51122c-3455-4e78-b43d-5ddd5e654f16"
+      }
+    },
+    "android": {
+      "package": "com.peterama21.sionworkspace"
+    }
+  }
+}
