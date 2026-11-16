@@ -1,0 +1,21 @@
+{
+  "name": "sion-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "mobile": "npm run start --workspace @sion/mobile",
+    "mobile:android": "npm run android --workspace @sion/mobile",
+    "mobile:ios": "npm run ios --workspace @sion/mobile",
+    "web": "npm run dev --workspace @sion/admin",
+    "dev": "concurrently -k -n mobile,web \"npm:mobile\" \"npm:web\"",
+    "lint": "npm run lint --workspace @sion/mobile && npm run lint --workspace @sion/admin",
+    "typecheck": "npm run typecheck --workspace @sion/mobile && npm run typecheck --workspace @sion/admin"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
